@@ -1,0 +1,33 @@
+name: finance-worker
+
+services:
+  worker:
+    image: finance-worker:local
+    build: .
+    command: ["run"]
+    env_file: ${FINANCE_ENV_FILE:-.env}
+    environment:
+      DATABASE_URL: sqlite:////app/data/finance.db
+    volumes:
+      - finance-data:/app/data
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    stop_grace_period: 60s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from pathlib import Path; args = Path('/proc/1/cmdline').read_bytes().split(bytes(1)); raise SystemExit(0 if any(a.endswith(b'/finance-worker') for a in args) and b'run' in args else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  finance-data:
+    driver: local

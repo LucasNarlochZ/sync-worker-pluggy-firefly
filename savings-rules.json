@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "contribution",
+    "account": "source",
+    "direction": "out",
+    "operation": "OUTROS",
+    "description": "^Aplica(?:ção|cao) - Cdb Porq Obj Banco Inter S ?A$"
+  },
+  {
+    "kind": "review",
+    "account": "source",
+    "direction": "in",
+    "operation": "OUTROS",
+    "description": "^Resgate - Cdb Porq Obj Banco Inter S ?A$"
+  }
+]

@@ -1,0 +1,42 @@
+[project]
+name = "finance-worker"
+version = "0.1.0"
+description = "Synchronize MeuPluggy transactions into Firefly III"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14,<2",
+    "httpx>=0.28,<1",
+    "pydantic-settings>=2.7,<3",
+    "sqlalchemy>=2.0,<2.1",
+    "structlog>=25,<27",
+    "typer>=0.15,<1",
+]
+
+[project.scripts]
+finance-worker = "finance_worker.cli:main"
+
+[dependency-groups]
+dev = ["pyright>=1.1,<2", "pytest>=8,<10", "ruff>=0.11,<1"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finance_worker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".uv-cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"

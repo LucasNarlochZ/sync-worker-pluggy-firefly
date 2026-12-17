@@ -1,0 +1,29 @@
+{
+  "item": {
+    "id": "item",
+    "status": "UPDATED",
+    "executionStatus": "SUCCESS",
+    "consentExpiresAt": "2099-03-01T00:00:00.000Z",
+    "lastUpdatedAt": "2026-05-03T12:00:00.000Z"
+  },
+  "account": {
+    "id": "bank",
+    "itemId": "item",
+    "type": "BANK",
+    "subtype": "CHECKING_ACCOUNT",
+    "currencyCode": "BRL",
+    "bankData": {"transferNumber": "999/9876/12345-0"}
+  },
+  "transaction": {
+    "id": "purchase",
+    "accountId": "bank",
+    "date": "2026-05-03T12:00:00.000Z",
+    "description": "Example merchant",
+    "amount": -12.34,
+    "currencyCode": "BRL",
+    "type": "DEBIT",
+    "status": "POSTED",
+    "operationType": "CARTAO",
+    "paymentData": null
+  }
+}
